@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1b2230">
+  <title>Scale Guide</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>🎼 Scale Guide</h1>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="scales">Scales</button>
+      <button type="button" class="tab" data-tab="helper">Which scale?</button>
+    </nav>
+
+    <!-- ===== Scales page ===== -->
+    <section data-for="scales">
+      <div class="settings">
+        <label>Key <select id="key"></select></label>
+        <label>Scale <select id="scale"></select></label>
+      </div>
+
+      <h2 id="title"></h2>
+      <p id="mood" class="mood"></p>
+
+      <div id="chips" class="chips"></div>
+      <p id="steps" class="small"></p>
+      <p id="compare" class="small"></p>
+
+      <div class="controls">
+        <button type="button" id="play" class="big">▶ Scale</button>
+        <button type="button" id="play-chord" class="big">▶ Chord + scale</button>
+      </div>
+      <button type="button" id="drone" class="wide">🔁 Root drone</button>
+
+      <div class="settings">
+        <label>Show <select id="labels">
+          <option value="notes">Note names</option>
+          <option value="degrees">Degrees</option>
+        </select></label>
+      </div>
+      <div class="fretboard-wrap"><div id="fretboard" class="fretboard"></div></div>
+      <p class="legend"><span class="key-root">■</span> root · <span class="key-char">■</span> <span id="char-note"></span> · tap any note to hear it</p>
+
+      <div class="card">
+        <h3>How to use it</h3>
+        <p><b>Use it over:</b> <span id="use-over"></span></p>
+        <p><b>Heard in:</b> <span id="styles"></span></p>
+        <p><b>Tip:</b> <span id="tip"></span></p>
+        <p id="parent" class="parent"></p>
+      </div>
+
+      <details class="card">
+        <summary>The basics: how scales work</summary>
+        <p><b>A scale</b> is a set of notes that sound good together. You pick the one that matches the chord or mood.</p>
+        <p><b>W and H:</b> a half step (H) is one fret and a whole step (W) is two frets. The pattern of steps is what makes each scale sound different.</p>
+        <p><b>Degrees</b> number the notes from the root (1). Every scale is compared with the major scale: <b>b</b> means one fret lower than in major and <b>#</b> means one fret higher. The <b>3rd</b> decides major (3) or minor (b3).</p>
+        <p><b>Modes</b> (Dorian, Phrygian, Lydian, Mixolydian, Locrian) use the same notes as a major scale but start from a different note, which changes where "home" is and so changes the mood.</p>
+        <p><b>Character note:</b> the note that makes a scale sound different from plain major or minor. Lean on it to bring out the flavour.</p>
+        <p><b>Try this:</b> turn on the root drone, then tap each note on the fretboard and listen to how it feels against the root.</p>
+      </details>
+    </section>
+
+    <!-- ===== Which scale? page ===== -->
+    <section data-for="helper" hidden>
+      <p class="mood">Tell me what you are playing over and I will suggest scales. Tap one to see it on the fretboard.</p>
+      <div class="settings column">
+        <label>Chord root <select id="chord-root"></select></label>
+        <label>Playing over <select id="chord-type"></select></label>
+      </div>
+      <div id="helper-list" class="helper-list"></div>
+      <p class="small">Not sure? Minor pentatonic over minor and blues songs, and major pentatonic over major songs, will almost always work.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

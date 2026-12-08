@@ -1,0 +1,67 @@
+:root { --bg:#1b2230; --panel:#2a3346; --accent:#3d6fa8; --wood:#3a2f22; --text:#f2f2e9;
+        --root:#d9a441; --char:#c4604c; --changed:#7a8fb8; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+main { max-width:480px; margin:0 auto; padding-top:16px; padding-bottom:24px; text-align:center; }
+h2 { margin:8px 0 4px; }
+h3 { margin:0 0 8px; }
+button {
+  font:inherit; color:var(--text); background:var(--panel);
+  border:0; border-radius:12px; padding:14px;
+  -webkit-tap-highlight-color:transparent;
+}
+.tabs, .controls { display:flex; gap:6px; margin-bottom:12px; }
+.tabs button, .controls button { flex:1; }
+.tab.active { background:var(--accent); }
+.big { font-size:1.05rem; padding:16px 6px; background:var(--accent); }
+.wide { width:100%; margin-bottom:12px; }
+#drone.on { background:var(--char); }
+.settings { margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; }
+.settings.column { flex-direction:column; }
+select {
+  font:inherit; color:var(--text); background:var(--panel);
+  border:0; border-radius:8px; padding:8px; margin-left:6px; max-width:100%;
+}
+.mood { font-size:1.05rem; line-height:1.4; }
+.small { font-size:0.9rem; opacity:0.85; margin:6px 0; }
+
+/* Note/degree chips */
+.chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:12px 0 6px; }
+.chip { background:var(--panel); border-radius:10px; padding:6px 10px; min-width:44px; display:flex; flex-direction:column; }
+.chip-note { font-weight:bold; font-size:1.1rem; }
+.chip-deg { font-size:0.85rem; opacity:0.8; }
+.chip.root { background:var(--root); color:#1b2230; }
+.chip.char { background:var(--char); }
+.chip.changed { background:var(--changed); color:#1b2230; }
+
+/* Fretboard: scrolls sideways on narrow screens */
+.fretboard-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; }
+.fretboard { display:grid; gap:3px; }
+.fb-label { font-size:0.8rem; opacity:0.6; display:flex; align-items:center; justify-content:center; }
+.fb-label.marker { opacity:1; font-weight:bold; }
+.fret { padding:0; height:34px; border-radius:6px; background:var(--wood); font-size:0.8rem; font-weight:bold; }
+.fret.open { background:var(--panel); }
+.fret.dot { background:var(--accent); }
+.fret.root { background:var(--root); color:#1b2230; }
+.fret.char { background:var(--char); }
+.fret.hit { outline:3px solid #fff; }
+.legend { font-size:0.85rem; opacity:0.85; }
+.key-root { color:var(--root); }
+.key-char { color:var(--char); }
+
+/* Cards */
+.card { text-align:left; background:var(--panel); border-radius:12px; padding:12px 14px; margin-top:12px; line-height:1.45; }
+.card p { margin:6px 0; }
+.card summary { cursor:pointer; font-weight:bold; }
+.parent { border-top:1px solid #ffffff22; padding-top:8px; }
+
+/* Which scale? */
+.helper-list { display:flex; flex-direction:column; gap:8px; }
+.suggestion { text-align:left; display:flex; flex-direction:column; gap:4px; }
+.suggestion strong { font-size:1.05rem; }
+.suggestion span { font-size:0.9rem; opacity:0.85; }
